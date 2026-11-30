@@ -41,7 +41,8 @@ jobs:
           PROJECT_DIR="$(dirname "$(find source -name settings.gradle.kts -print -quit)")"
           cd "$PROJECT_DIR"
 
-          sed -i 's/JavaVersion.VERSION_1_8/JavaVersion.VERSION_17/g' app/build.gradle.kts
+                    echo 'tasks.withType<org.gradle.api.tasks.compile.JavaCompile>().configureEach { sourceCompatibility = "17"; targetCompatibility = "17" }' >> app/build.gradle.kts
+          echo 'kotlin { jvmToolchain(17) }' >> app/build.gradle.kts
 
           gradle --no-daemon assembleDebug
 
